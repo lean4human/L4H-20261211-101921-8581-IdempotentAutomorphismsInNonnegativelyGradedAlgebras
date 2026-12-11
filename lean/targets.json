@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101921-8581-IdempotentAutomorphismsInNonnegativelyGradedAlgebras",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an arbitrary field $k$. Suppose that for every locally finite, standard graded, semiconnected $k$-algebra $A$, and every finite complete set $\\{e_1,\\ldots,e_m\\}$ of pairwise orthogonal primitive idempotents of $A$, there exists a $k$-algebra automorphism $\\varphi$ of $A$ such that\n$$\n\\{\\varphi(e_i) : 1\\le i\\le m\\}\n=\n\\{\\operatorname{proj}_0(e_i) : 1\\le i\\le m\\}.\n$$\nHere $\\operatorname{proj}_0(e_i)$ is the degree-zero component of $e_i$, viewed in $A$.\n\nDoes the same conclusion hold for every nonnegatively graded, locally finite $k$-algebra $A$ and every finite complete set of pairwise orthogonal primitive idempotents of $A$, under the supposition above for the same field?",
+          "title": "Moving complete sets of primitive idempotents to degree zero in nonnegatively graded algebras",
+          "value": "Asks whether generation in degrees zero and one and semisimplicity of the degree-zero algebra can both be dropped from the idempotent automorphism assertion, conditional on an affirmative answer in the restricted class."
+        },
+        "zh": {
+          "statement": "固定任意域 $k$。假设对每个局部有限、标准分次且半连通的 $k$-代数 $A$，以及 $A$ 中每组有限、完备、两两正交的本原幂等元 $\\{e_1,\\ldots,e_m\\}$，都存在 $A$ 的一个 $k$-代数自同构 $\\varphi$，使得\n$$\n\\{\\varphi(e_i) : 1\\le i\\le m\\}\n=\n\\{\\operatorname{proj}_0(e_i) : 1\\le i\\le m\\}.\n$$\n这里 $\\operatorname{proj}_0(e_i)$ 是 $e_i$ 的零次分量，视为 $A$ 的元素。\n\n在同一个基域上作上述假设时，对于每个非负分次、局部有限的 $k$-代数 $A$ 及其每组有限、完备、两两正交的本原幂等元，同一结论是否仍成立？",
+          "title": "非负分次代数中完备本原幂等元组能否由自同构送入零次分量",
+          "value": "在受限情形得到肯定回答的前提下，考察幂等元自同构结论能否同时去掉由零次和一次分量生成以及零次代数半单这两项假设。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Darius Dramburg"
+        ],
+        "locator": "Question Six dot Two, second part, printed page ten",
+        "path": "README.md",
+        "prior_credit": "Darius Dramburg posed the conditional extension in the cited paper. The paper also cites a version of the idempotent question that Dramburg asked on MathOverflow.",
+        "revision": "520da4b19fa37ebf5448c56f9cc6c36c781d50db",
+        "sha256": "e49d8c5bde0bb2ac741ca89d95179e0d00e5228c76497c0e45593ef5e73b9e68"
+      },
+      "state": "preparing",
+      "target_digest": "bd58e1a578c9a2f0bc8110394a44fa0385985785d828af051f8508eb51fe9c29"
+    }
+  }
 }

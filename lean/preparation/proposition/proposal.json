@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an arbitrary field $k$. Suppose that for every locally finite, standard graded, semiconnected $k$-algebra $A$",
+      "id": "base-field-and-algebra",
+      "lean_fragment": "∀ (k : Type*) [Field k],\n    let assertion (restricted : Prop) : Prop :=\n      ∀ (A : Type*) [Ring A] [Algebra k A]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All gradings are indexed by the integers, and algebras are unital and associative. For the grading $A=\\bigoplus_{d\\in\\mathbb Z}A_d$",
+      "id": "internal-integer-grading",
+      "lean_fragment": "(g : ℤ → Submodule k A) [GradedAlgebra g]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nonnegative means $A_d=0$ for every $d<0$, and locally finite means that each $A_d$ is finite-dimensional over $k$.",
+      "id": "shared-grading-requirements",
+      "lean_fragment": "(∀ d < 0, g d = ⊥) →\n        (∀ d, Module.Finite k (g d)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Semiconnected means nonnegatively graded with $A_0$ semisimple. Standard graded means generated as a $k$-algebra by $A_0\\cup A_1$.",
+      "id": "restricted-generation-and-semisimplicity",
+      "lean_fragment": "(restricted →\n          (Algebra.adjoin k ((g 0 : Set A) ∪ (g 1 : Set A)) = ⊤) ∧\n            IsSemisimpleRing (g 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every finite complete set $\\{e_1,\\ldots,e_m\\}$ of pairwise orthogonal primitive idempotents of $A$",
+      "id": "primitive-finite-family",
+      "lean_fragment": "∀ (m : ℕ) (e : Fin m → A),\n          (∀ i,\n            e i ≠ 0 ∧ e i * e i = e i ∧\n              (∀ x y : A, x * x = x → y * y = y → x * y = 0 → y * x = 0 →\n                x + y = e i → x = 0 ∨ y = 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Pairwise orthogonality means $e_i e_j=0$ whenever $i\\ne j$,",
+      "id": "pairwise-orthogonality",
+      "lean_fragment": "(∀ i j, i ≠ j → e i * e j = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "completeness means $\\sum_{i=1}^m e_i=1$.",
+      "id": "completeness",
+      "lean_fragment": "Finset.univ.sum e = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a $k$-algebra automorphism $\\varphi$ of $A$ such that\n$$\n\\{\\varphi(e_i) : 1\\le i\\le m\\}\n=\n\\{\\operatorname{proj}_0(e_i) : 1\\le i\\le m\\}.\n$$\nHere $\\operatorname{proj}_0(e_i)$ is the degree-zero component of $e_i$, viewed in $A$.",
+      "id": "automorphism-and-zero-component-set",
+      "lean_fragment": "∃ φ : A ≃ₐ[k] A,\n            Set.range (fun i => φ (e i)) =\n              Set.range (fun i => (DirectSum.decompose g (e i) 0).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the same conclusion hold for every nonnegatively graded, locally finite $k$-algebra $A$ and every finite complete set of pairwise orthogonal primitive idempotents of $A$, under the supposition above for the same field?",
+      "id": "conditional-direction",
+      "lean_fragment": "assertion True → assertion False",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-520da4b19fa37ebf5448c56f9cc6c36c781d50db",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the second part of Question Six dot Two as an implication between two universal assertions over an arbitrary fixed field. Both assertions retain the complete primitive pairwise orthogonal family and the existence of one underlying algebra automorphism taking that family to the set of its degree-zero components. The larger class drops standard generation and semisimplicity of the degree-zero algebra.",
+      "credit": "Darius Dramburg poses the conditional question in Isomorphisms of graded semiconnected algebras, first arXiv version, September 2026, printed page ten. The preceding discussion addresses a special case arising from another grading. Reference Two cites a MathOverflow version by the same author. The recorded split-ideal refutation concerns Question Six dot One.",
+      "motivation": "The question arises from comparing gradings on the same algebra and from the use of homogeneous idempotents in graded projective and simple modules. Dramburg asks whether the universal assertion for locally finite standard graded semiconnected algebras, if true, would extend to every nonnegatively graded locally finite algebra over the same field.",
+      "statement": "Fix an arbitrary field $k$. Suppose that for every locally finite, standard graded, semiconnected $k$-algebra $A$, and every finite complete set $\\{e_1,\\ldots,e_m\\}$ of pairwise orthogonal primitive idempotents of $A$, there exists a $k$-algebra automorphism $\\varphi$ of $A$ such that\n$$\n\\{\\varphi(e_i) : 1\\le i\\le m\\}\n=\n\\{\\operatorname{proj}_0(e_i) : 1\\le i\\le m\\}.\n$$\nHere $\\operatorname{proj}_0(e_i)$ is the degree-zero component of $e_i$, viewed in $A$.\n\nDoes the same conclusion hold for every nonnegatively graded, locally finite $k$-algebra $A$ and every finite complete set of pairwise orthogonal primitive idempotents of $A$, under the supposition above for the same field?",
+      "title": "Moving complete sets of primitive idempotents to degree zero in nonnegatively graded algebras"
+    },
+    "zh": {
+      "contribution": "形式化将第六点二问的第二部分写成任意固定基域上的两个全称断言之间的蕴含。前后件均保留非负整数分次、局部有限、完备两两正交本原幂等元组及将其送到自身零次分量集合的底层代数自同构。后件放宽标准生成和零次代数半单两项条件。",
+      "credit": "原条件子问由达里乌斯·德兰堡在二〇二六年九月的《分次半连通代数的同构》首个预印本版本第十页提出。第九页的前导讨论处理由另一分次拉回幂等元的特殊情形，参考文献第二条记载同一作者所提的另一版本。已有分裂理想的否证对应第六点一问。",
+      "motivation": "论文从同一代数的不同分次以及分次投射模和分次单模的研究出发，询问非齐次的完备本原幂等元组能否借助自同构变成其零次分量所成的集合。作者进一步考察受限情形若得到肯定回答，结论能否推广到同一基域上的全部非负分次局部有限代数。",
+      "statement": "固定任意域 $k$。假设对每个局部有限、标准分次且半连通的 $k$-代数 $A$，以及 $A$ 中每组有限、完备、两两正交的本原幂等元 $\\{e_1,\\ldots,e_m\\}$，都存在 $A$ 的一个 $k$-代数自同构 $\\varphi$，使得\n$$\n\\{\\varphi(e_i) : 1\\le i\\le m\\}\n=\n\\{\\operatorname{proj}_0(e_i) : 1\\le i\\le m\\}.\n$$\n这里 $\\operatorname{proj}_0(e_i)$ 是 $e_i$ 的零次分量，视为 $A$ 的元素。\n\n在同一个基域上作上述假设时，对于每个非负分次、局部有限的 $k$-代数 $A$ 及其每组有限、完备、两两正交的本原幂等元，同一结论是否仍成立？",
+      "title": "非负分次代数中完备本原幂等元组能否由自同构送入零次分量"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101921-8581-IdempotentAutomorphismsInNonnegativelyGradedAlgebras",
+  "review_scope": {
+    "boundary_cases": "Negative components vanish in both branches. The restricted branch allows degree one to vanish. The trivially graded field admits the singleton unit. An empty complete family occurs only in a zero algebra and its two image ranges agree. A false universal premise gives the intended conditional truth.",
+    "correspondence": {
+      "conclusion": "There exists one underlying algebra automorphism over the fixed field taking the entire given family to the set of its degree-zero components. The conditional proposition asks whether the restricted universal claim implies the universal claim for the larger class.",
+      "correspondence": "The outer field binder encompasses both instances of one assertion. Internal graded submodules encode the direct sum decomposition. The restriction parameter switches the two extra premises. The finite family and its primitive orthogonal complete conditions match the source, and equality of set ranges expresses the automorphism demand.",
+      "definitions": "The integer grading and three grading conditions agree with Definition One dot One on printed page one. Definition Two dot Two on page two supplies homogeneous projections. Primitivity, pairwise orthogonality and completeness are encoded in the ambient algebra.",
+      "hypotheses": "The field is arbitrary and fixed. In each graded algebra negative components vanish and every homogeneous component is finite dimensional. Only the premise requires standard generation and semisimplicity of the degree-zero ring. Both branches retain the same complete primitive orthogonal family requirements.",
+      "reviewer": "site-review-B1CHFvqphiVLsgifwag9k8ff2Y32ihdajvoeblM5aiU",
+      "scope": "The final sentence of Question Six dot Two is a conditional extension, while the first part asks independently for the restricted universal assertion. Question Six dot One and its recorded disproof concern ideals and quotient maps. The preceding special case uses a family pulled back from a second grading.",
+      "source_statement": "The manuscript expands the final sentence of Dramburg Question Six dot Two on printed page ten into the full conditional statement. The preceding question supplies its restricted universal premise."
+    },
+    "dependencies": "The target imports Mathlib alone. Field, algebra, graded submodules, module finiteness, algebra generation, semisimplicity, finite sums, algebra equivalences and homogeneous projections express the notions directly. No solution to the original question is used as an assumption.",
+    "domains": "Every arbitrary fixed field, unital associative algebra, internal integer grading satisfying the stated branch conditions, and finite complete primitive pairwise orthogonal family in the algebra are quantified. The algebra need not be commutative or finite dimensional in total.",
+    "nonvacuity": "For each field, its trivially graded algebra and singleton unit satisfy the qualifications of both classes. The argument deliberately retains the universal restricted assertion as an implication premise, following the final sentence of the source.",
+    "preparer": "site-publication-520da4b19fa37ebf5448c56f9cc6c36c781d50db",
+    "reviewer": "site-review-B1CHFvqphiVLsgifwag9k8ff2Y32ihdajvoeblM5aiU",
+    "source_sha256": "e49d8c5bde0bb2ac741ca89d95179e0d00e5228c76497c0e45593ef5e73b9e68",
+    "target_digest": "bd58e1a578c9a2f0bc8110394a44fa0385985785d828af051f8508eb51fe9c29"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Darius Dramburg"
+    ],
+    "locator": "Question Six dot Two, second part, printed page ten",
+    "path": "README.md",
+    "prior_credit": "Darius Dramburg posed the conditional extension in the cited paper. The paper also cites a version of the idempotent question that Dramburg asked on MathOverflow.",
+    "revision": "520da4b19fa37ebf5448c56f9cc6c36c781d50db",
+    "sha256": "e49d8c5bde0bb2ac741ca89d95179e0d00e5228c76497c0e45593ef5e73b9e68"
+  },
+  "source_digest": "e49d8c5bde0bb2ac741ca89d95179e0d00e5228c76497c0e45593ef5e73b9e68",
+  "sources": {
+    "README.md": {
+      "sha256": "e49d8c5bde0bb2ac741ca89d95179e0d00e5228c76497c0e45593ef5e73b9e68"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Type*) [Field k],\n    let assertion (restricted : Prop) : Prop :=\n      ∀ (A : Type*) [Ring A] [Algebra k A]\n        (g : ℤ → Submodule k A) [GradedAlgebra g],\n        (∀ d < 0, g d = ⊥) →\n        (∀ d, Module.Finite k (g d)) →\n        (restricted →\n          (Algebra.adjoin k ((g 0 : Set A) ∪ (g 1 : Set A)) = ⊤) ∧\n            IsSemisimpleRing (g 0)) →\n        ∀ (m : ℕ) (e : Fin m → A),\n          (∀ i,\n            e i ≠ 0 ∧ e i * e i = e i ∧\n              (∀ x y : A, x * x = x → y * y = y → x * y = 0 → y * x = 0 →\n                x + y = e i → x = 0 ∨ y = 0)) →\n          (∀ i j, i ≠ j → e i * e j = 0) →\n          Finset.univ.sum e = 1 →\n          ∃ φ : A ≃ₐ[k] A,\n            Set.range (fun i => φ (e i)) =\n              Set.range (fun i => (DirectSum.decompose g (e i) 0).val)\n    assertion True → assertion False\n",
+    "state": "preparing",
+    "target_digest": "bd58e1a578c9a2f0bc8110394a44fa0385985785d828af051f8508eb51fe9c29"
+  },
+  "target_id": "proposition"
+}

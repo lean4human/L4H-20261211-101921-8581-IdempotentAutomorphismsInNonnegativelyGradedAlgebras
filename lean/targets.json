@@ -24,6 +24,30 @@
           "value": "在受限情形得到肯定回答的前提下，考察幂等元自同构结论能否同时去掉由零次和一次分量生成以及零次代数半单这两项假设。"
         }
       },
+      "review": {
+        "boundary_cases": "Negative components vanish in both branches. The restricted branch allows degree one to vanish. The trivially graded field admits the singleton unit. An empty complete family occurs only in a zero algebra and its two image ranges agree. A false universal premise gives the intended conditional truth.",
+        "correspondence": {
+          "conclusion": "There exists one underlying algebra automorphism over the fixed field taking the entire given family to the set of its degree-zero components. The conditional proposition asks whether the restricted universal claim implies the universal claim for the larger class.",
+          "correspondence": "The outer field binder encompasses both instances of one assertion. Internal graded submodules encode the direct sum decomposition. The restriction parameter switches the two extra premises. The finite family and its primitive orthogonal complete conditions match the source, and equality of set ranges expresses the automorphism demand.",
+          "definitions": "The integer grading and three grading conditions agree with Definition One dot One on printed page one. Definition Two dot Two on page two supplies homogeneous projections. Primitivity, pairwise orthogonality and completeness are encoded in the ambient algebra.",
+          "hypotheses": "The field is arbitrary and fixed. In each graded algebra negative components vanish and every homogeneous component is finite dimensional. Only the premise requires standard generation and semisimplicity of the degree-zero ring. Both branches retain the same complete primitive orthogonal family requirements.",
+          "reviewer": "site-review-B1CHFvqphiVLsgifwag9k8ff2Y32ihdajvoeblM5aiU",
+          "scope": "The final sentence of Question Six dot Two is a conditional extension, while the first part asks independently for the restricted universal assertion. Question Six dot One and its recorded disproof concern ideals and quotient maps. The preceding special case uses a family pulled back from a second grading.",
+          "source_statement": "The manuscript expands the final sentence of Dramburg Question Six dot Two on printed page ten into the full conditional statement. The preceding question supplies its restricted universal premise."
+        },
+        "dependencies": "The target imports Mathlib alone. Field, algebra, graded submodules, module finiteness, algebra generation, semisimplicity, finite sums, algebra equivalences and homogeneous projections express the notions directly. No solution to the original question is used as an assumption.",
+        "domains": "Every arbitrary fixed field, unital associative algebra, internal integer grading satisfying the stated branch conditions, and finite complete primitive pairwise orthogonal family in the algebra are quantified. The algebra need not be commutative or finite dimensional in total.",
+        "evidence": {
+          "audit_sha256": "cca95d10107f8f57adba541345bd9d892241364582d1b44bacdb1bc35f122fea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9a4094745c9c367f38b41e67c5a4646409b83a5cb75d959ce68d77614a4ead7"
+        },
+        "nonvacuity": "For each field, its trivially graded algebra and singleton unit satisfy the qualifications of both classes. The argument deliberately retains the universal restricted assertion as an implication premise, following the final sentence of the source.",
+        "preparer": "site-publication-520da4b19fa37ebf5448c56f9cc6c36c781d50db",
+        "reviewer": "site-review-B1CHFvqphiVLsgifwag9k8ff2Y32ihdajvoeblM5aiU",
+        "source_sha256": "e49d8c5bde0bb2ac741ca89d95179e0d00e5228c76497c0e45593ef5e73b9e68",
+        "target_digest": "bd58e1a578c9a2f0bc8110394a44fa0385985785d828af051f8508eb51fe9c29"
+      },
       "source": {
         "authors": [
           "Darius Dramburg"
@@ -34,7 +58,7 @@
         "revision": "520da4b19fa37ebf5448c56f9cc6c36c781d50db",
         "sha256": "e49d8c5bde0bb2ac741ca89d95179e0d00e5228c76497c0e45593ef5e73b9e68"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bd58e1a578c9a2f0bc8110394a44fa0385985785d828af051f8508eb51fe9c29"
     }
   }
